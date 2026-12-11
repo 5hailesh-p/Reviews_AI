@@ -1,6 +1,6 @@
 import { Footer } from "./compo/Footer"
 import Header from "./compo/Header"
-import Provider from "./compo/providers/theme-provider"
+import Provider from "../components/providers/theme-provider"
 
 
 export default function layout({ children }: LayoutProps<'/'>) {
