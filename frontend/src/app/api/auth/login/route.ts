@@ -1,5 +1,7 @@
+import { setAccessToken } from "@/lib/auth/session";
 import { api_base_url } from "@/lib/constant";
 import { loginSchema } from "@/lib/validators";
+import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
@@ -13,7 +15,7 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  const data = await fetch(`${api_base_url}/auth/login/`, {
+  const data = await fetch(`${process.env.BACKEND_BASE_URL}/auth/login/`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -25,7 +27,7 @@ export async function POST(req: NextRequest) {
       console.log(err);
     });
 
-    
+
 
   if (!data.user) {
     return NextResponse.json({
@@ -34,27 +36,16 @@ export async function POST(req: NextRequest) {
     }, { status: data.status })
   }
 
+
+  await setAccessToken({ name: "access", value: data.access })
+  await setAccessToken({ name: "refresh", value: data.refresh })
+
+
   const res = NextResponse.json({
     success: true,
     user: data.user,
     message: "Logged In",
   });
-
-
-  res.cookies.set("access", data.access, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV == "production",
-    sameSite: 'lax',
-    path: '/',
-    maxAge: 60 * 15
-  })
-  res.cookies.set("refresh", data.refresh, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV == "production",
-    sameSite: 'lax',
-    path: '/',
-    maxAge: 60 * 60 * 24 * 7
-  })
-
+  
   return res
 }

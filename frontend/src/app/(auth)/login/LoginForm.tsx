@@ -12,6 +12,7 @@ import {
     CircleX,
 } from "lucide-react";
 import { useState } from "react";
+import { redirect } from "next/navigation";
 
 type respnType = {
     success?: boolean,
@@ -52,9 +53,10 @@ export default function LoginForm() {
             .catch(err => {
                 console.log(err)
             })
-        if (req.success) {
+        if (req?.success) {
             reset();
             setRespn(req);
+            redirect('/dashboard')
         } else {
             setRespn(req)
         }
@@ -64,7 +66,7 @@ export default function LoginForm() {
     return (
         <>
             <form
-                onSubmit={handleSubmit(onSubmit)}
+                onSubmit={handleSubmit((onSubmit))}
                 className="space-y-5 m-5"
                 noValidate
             >
