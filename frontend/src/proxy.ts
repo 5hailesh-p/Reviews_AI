@@ -5,7 +5,7 @@ export async function proxy(req: NextRequest) {
 
     // console.log("proxy called")
     const { pathname } = req.nextUrl;
-    const token = await getToken('access');
+    const token = await getToken('refresh');
  
 
     if (pathname.startsWith('/dashboard') && !token) {

@@ -1,7 +1,6 @@
-import { setAccessToken } from "@/lib/auth/session";
-import { api_base_url } from "@/lib/constant";
-import { loginSchema } from "@/lib/validators";
-import { cookies } from "next/headers";
+// import { apiFetch } from "@/lib/api";
+import { setAccessToken } from "@/lib/auth/session"; 
+import { loginSchema } from "@/lib/validators"; 
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {

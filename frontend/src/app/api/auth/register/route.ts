@@ -1,10 +1,11 @@
-import { setAccessToken } from "@/lib/auth/session"; 
+// import { apiFetch } from "@/lib/api";
+import { setAccessToken } from "@/lib/auth/session";
 import { registerSchema } from "@/lib/validators";
-import { NextRequest, NextResponse } from "next/server"; 
+import { NextRequest, NextResponse } from "next/server";
 
 
 
-export  async function POST(req: NextRequest) {
+export async function POST(req: NextRequest) {
     const body = await req.json();
 
     const validator = registerSchema.safeParse(body)

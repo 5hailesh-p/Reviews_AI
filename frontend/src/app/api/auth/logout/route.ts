@@ -1,4 +1,4 @@
-import { apiFetch } from "@/lib/api";
+// import { apiFetch } from "@/lib/api";
 import { getToken, removeTokens } from "@/lib/auth/session";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -18,15 +18,7 @@ export async function POST(req: NextRequest) {
         },
         body: JSON.stringify({ refresh: refresh?.value }),
     })
-    // const res = await apiFetch(`/auth/logout`, {
-    //     method: 'POST',
-    //     headers: {
-    //         "Content-Type": "application/json",
-    //         "Authorization": `Bearer ${access?.value}`,
-            
-    //     },
-    //     body: JSON.stringify({ refresh: refresh?.value }),
-    // })
+    
         .then(re => re.json())
         .catch(e => console.log(e))
 
