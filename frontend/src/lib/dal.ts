@@ -4,12 +4,11 @@ import { redirect } from 'next/navigation'
 import { cache } from 'react'
 
 
+const access = await getToken('access')
 
 export const getCurrentUser = cache(async () => {
 
 
-    let access = await getToken('access')
-    const refresh = await getToken('refresh')
 
     const res = await fetch(`${process.env.BACKEND_BASE_URL}/auth/me/`, {
         method: 'GET',
@@ -20,13 +19,32 @@ export const getCurrentUser = cache(async () => {
     })
 
     if (res.status === 401) {
-        redirect(`/api/auth/refresh?next=/dashboard`)
+        redirect(`/api/auth/refresh`)
     }
- 
+
     const data = await res.json();
- 
-    return { success: true, message: "DAL runs", data: data }
+
+    return { success: true, message: "successfully fetched", data: data }
 
 })
 
+
+
+export const getDashboard = async () => {
+    const res = await fetch(`${process.env.BACKEND_BASE_URL}/dashboard/`, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${access?.value}`,
+        }
+    })
+
+    if (res.status === 401) {
+        redirect(`/api/auth/refresh`)
+    }
+    const data = await res.json();
+    return { success: true, message: "successfully fetched",  data }
+
+}
+ 
 

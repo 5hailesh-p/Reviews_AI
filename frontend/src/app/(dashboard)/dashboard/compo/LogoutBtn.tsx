@@ -2,17 +2,21 @@
 import { LogOut } from "lucide-react"
 import { redirect } from "next/navigation"
 
-export default function LogoutBtn() {
+interface logoutType {
+  name?: string,
+  className?: string
+}
+export default function LogoutBtn({ name, className }: logoutType) {
 
-  const logoutNow = async () => { 
+  const logoutNow = async () => {
 
-    const res = await fetch('/api/auth/logout',{method:'POST',})
-    .then(r=>r.json())
-    .catch(err=>console.log(err))
+    const res = await fetch('/api/auth/logout', { method: 'POST', })
+      .then(r => r.json())
+      .catch(err => console.log(err))
 
-    if(res.success){
+    if (res.success) {
       redirect('/')
-    } 
+    }
 
 
   }
@@ -21,12 +25,19 @@ export default function LogoutBtn() {
   return (
     <>
 
+
       <button
         onClick={logoutNow}
         type="button"
-        className="flex w-full items-center max-w-32 justify-center gap-2 rounded-xl bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0">
-        <LogOut size={17} /> <span>Logout</span>
+        className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-destructive transition-all duration-200 hover:bg-destructive/10 active:scale-[0.98] ${className}`}
+      >
+        <LogOut
+          size={18}
+          className="shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5"
+        />
+        <span>{name}</span>
       </button>
+
 
     </>
   )
