@@ -13,4 +13,3 @@ export const getPrice = async () => {
         .catch(err => console.log(err));
 }
 
- 
