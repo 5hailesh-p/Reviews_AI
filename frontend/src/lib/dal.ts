@@ -19,6 +19,7 @@ export const getCurrentUser = cache(async () => {
     })
 
     if (res.status === 401) {
+        console.log(res)
         redirect(`/api/auth/refresh`)
     }
 
@@ -30,7 +31,7 @@ export const getCurrentUser = cache(async () => {
 
 
 
-export const getDashboard = async () => {
+export const getDashboard = cache(async () => {
     const res = await fetch(`${process.env.BACKEND_BASE_URL}/dashboard/`, {
         method: 'GET',
         headers: {
@@ -40,11 +41,33 @@ export const getDashboard = async () => {
     })
 
     if (res.status === 401) {
+        console.log(res)
         redirect(`/api/auth/refresh`)
     }
     const data = await res.json();
     return { success: true, message: "successfully fetched",  data }
 
-}
+})
+ 
+
+
+export const getProfile= cache(async () => {
+    const res = await fetch(`${process.env.BACKEND_BASE_URL}/profile/`, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${access?.value}`,
+        }
+    })
+
+    if (res.status === 401) {
+
+        console.log(res)
+        redirect(`/api/auth/refresh`)
+    }
+    const data = await res.json();
+    return { success: true, message: "successfully fetched",  data }
+
+})
  
 

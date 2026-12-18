@@ -2,6 +2,7 @@
 import { Bell, ChevronDown, Menu, UserRound } from "lucide-react";
 import LogoutBtn from "./LogoutBtn"; 
 import ToggleMode from "@/app/(marketing)/compo/ui/ToggleMode";
+import Link from "next/link";
 
 interface dashProps {
     user: { full_name: string, email: string },
@@ -48,7 +49,7 @@ export default function Header({ user, plan, onMenuClick }: dashProps) {
 
                 <div className="hidden h-7 w-px bg-border sm:block" />
 
-                <button className="flex items-center gap-2 rounded-lg p-1.5 transition hover:bg-muted">
+                <Link href='/dashboard/profile' className="flex items-center gap-2 rounded-lg p-1.5 transition hover:bg-muted">
 
                     <div className="flex size-9 items-center justify-center rounded-full bg-primary/10 text-primary">
                         <UserRound size={19} />
@@ -67,7 +68,7 @@ export default function Header({ user, plan, onMenuClick }: dashProps) {
                         size={15}
                         className="hidden text-muted-foreground sm:block"
                     />
-                </button>
+                </Link>
  
 
             </div>
