@@ -7,7 +7,7 @@ export default async function page() {
 
     const res = await getProfile();
     const data = res.data
-    console.log(res)
+    // console.log(res)
 
     
 

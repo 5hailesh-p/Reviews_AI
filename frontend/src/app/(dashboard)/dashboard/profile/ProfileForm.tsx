@@ -5,7 +5,7 @@ import { BriefcaseBusiness, FileText, Link2, Mail, Save, Star, Store, Tag, User 
 import { useForm } from "react-hook-form";
 
 export default function ProfileForm({ data }: any) {
-console.log(data)
+    // console.log(data)
     const {
         register,
         handleSubmit,
@@ -32,8 +32,21 @@ console.log(data)
     })
 
 
-    const onSubmit = (data: profileFromType) => {
-        console.log(data)
+    const onSubmit = async (data: profileFromType) => {
+
+        const res = await fetch(`/api/profile`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+            .then(r => r.json())
+            .catch(e => console.log(e))
+
+        console.log(res)
+
+
     }
 
 
@@ -46,7 +59,9 @@ console.log(data)
             <form
                 onSubmit={handleSubmit(onSubmit)}
                 className="space-y-5 m-5"
+                encType="multipart/form-data"
                 noValidate
+
             >
                 <input
                     type="number"
@@ -54,8 +69,35 @@ console.log(data)
                     className={`hidden}`}
                     hidden
                 />
+                <input
+                    type="text"
+                    {...register("slug")}
+                    className={`hidden}`}
+                    hidden
+                />
 
 
+                <div className="space-y-2">
+                    <label className="text-sm font-semibold text-foreground">
+                        Business Logo
+                    </label>
+
+                    <div className="relative">
+                        <Store size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+
+                        <input
+                            {...register("logo")}
+                             type="file"
+                            className={inputClass(!!errors.logo)}
+                        />
+                    </div>
+
+                    {errors.logo && (
+                        <p className="text-xs font-medium text-destructive">
+                            {errors.logo.message}
+                        </p>
+                    )}
+                </div>
                 <div className="space-y-2">
                     <label className="text-sm font-semibold text-foreground">
                         Business Name
@@ -130,9 +172,14 @@ console.log(data)
                             rows={3}
                             {...register("services")}
                             placeholder="Enter your business services"
-                            className={`${inputClass()} resize-none pl-11`}
+                            className={`${inputClass(!!errors.services)} resize-none pl-11`}
                         />
                     </div>
+                    {errors.services && (
+                        <p className="text-xs font-medium text-destructive">
+                            {errors.services.message}
+                        </p>
+                    )}
                 </div>
 
                 <div className="space-y-2">
@@ -147,9 +194,14 @@ console.log(data)
                             rows={4}
                             {...register("description")}
                             placeholder="Describe your business..."
-                            className={`${inputClass()} resize-none pl-11`}
+                            className={`${inputClass(!!errors.description)} resize-none pl-11`}
                         />
                     </div>
+                    {errors.description && (
+                        <p className="text-xs font-medium text-destructive">
+                            {errors.description.message}
+                        </p>
+                    )}
                 </div>
 
                 <div className="space-y-2">
@@ -213,9 +265,14 @@ console.log(data)
                             type="url"
                             placeholder="https://g.page/r/your-business/review"
                             {...register("google_review_url")}
-                            className={inputClass()}
+                            className={inputClass(!!errors.google_review_url)}
                         />
                     </div>
+                    {errors.google_review_url && (
+                        <p className="text-xs font-medium text-destructive">
+                            {errors.google_review_url.message}
+                        </p>
+                    )}
                 </div>
 
                 <div className="space-y-2">

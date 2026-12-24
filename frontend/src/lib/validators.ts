@@ -35,6 +35,7 @@ export type registerFormType = z.infer<typeof registerSchema>;
 const MAX_FILE_SIZE = 1 * 1024 * 1024; // 1MB
 const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
 
+
 export const profileFromSchema = z.object({
   id: z.number(),
   name: z.string().min(2).max(30),
@@ -55,7 +56,7 @@ export const profileFromSchema = z.object({
     ),
   owner_name: z.string().min(2).max(30),
   email: z.email(),
-  review_page_url: z.httpUrl(),
+  review_page_url: z.string(),
 })
 
 export type profileFromType = z.infer<typeof profileFromSchema>;
