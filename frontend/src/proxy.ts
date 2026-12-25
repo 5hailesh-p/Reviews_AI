@@ -8,9 +8,9 @@ export async function proxy(req: NextRequest) {
     const token = await getToken('access');
     const refresh = await getToken('refresh');
 
-    console.log("PROXY:", pathname);
-    console.log("ACCESS TOKEN:", !!token);
-    console.log("REFRESH TOKEN:", !!refresh);
+    // console.log("PROXY:", pathname);
+    // console.log("ACCESS TOKEN:", !!token);
+    // console.log("REFRESH TOKEN:", !!refresh);
 
 
     if (!token && refresh) {

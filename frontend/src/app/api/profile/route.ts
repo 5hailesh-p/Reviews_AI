@@ -7,7 +7,23 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function PATCH(req: NextRequest) {
 
-    const body = await req.json()
+
+    const formData = await req.formData()
+    // formData.append('remove_logo',"true")
+    // console.log('formData',formData)
+    const body = {
+        id: Number(formData.get("id")),
+        name: formData.get("name"),
+        slug: formData.get("slug"),
+        category: formData.get("category"),
+        services: formData.get("services"),
+        description: formData.get("description"),
+        google_review_url: formData.get("google_review_url"),
+        logo: formData.get("logo"),
+        owner_name: formData.get("owner_name"),
+        email: formData.get("email"),
+        review_page_url: formData.get("review_page_url"),
+    };
 
     const validator = profileFromSchema.safeParse(body)
 
@@ -17,22 +33,25 @@ export async function PATCH(req: NextRequest) {
             message: 'Bad Credentials'
         })
     }
-    await verifyUser()
+    // await verifyUser()
     const access = await getToken("access")
     const data = await fetch(`${process.env.BACKEND_BASE_URL}/profile/`, {
         method: 'PATCH',
         headers: {
-            'Content-Type': 'application/json',
             'Authorization': `Bearer ${access?.value}`
         },
-        body: JSON.stringify(body)
+        // body: JSON.stringify(body)
+        body: formData,
     })
-        .then(r => r.json())
-        .catch(e => console.log(e))
+    .then(r => r.json())
+    .catch(e => console.log(e))
 
-     return NextResponse.json({
-        success:true,
-        data:data,
-     })
+    // console.log(await data.json())
+
+    return NextResponse.json({
+        success: !!data,
+        message: "updated successfully",
+        data: data,
+    })
 
 }

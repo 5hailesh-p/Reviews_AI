@@ -196,10 +196,10 @@ export default async function page() {
                                     <ReceiptText size={18} className="mt-0.5 text-muted-foreground" />
                                     <div>
                                         <p className="text-xs text-muted-foreground">
-                                            Account ID
+                                            Plan
                                         </p>
                                         <p className="mt-1 text-sm font-medium">
-                                            #{data.id}
+                                            # 
                                         </p>
                                     </div>
                                 </div>
@@ -207,9 +207,8 @@ export default async function page() {
                             </div>
 
                         </section>
-
-                        {/* Security */}
-                        <section className="rounded-2xl border border-border bg-card p-5">
+ 
+                        {/* <section className="rounded-2xl border border-border bg-card p-5">
                             <div className="flex items-center gap-3">
                                 <div className="rounded-xl bg-secondary p-2.5 text-secondary-foreground">
                                     <ShieldCheck size={20} />
@@ -228,7 +227,7 @@ export default async function page() {
                             >
                                 Security Settings
                             </Link>
-                        </section>
+                        </section> */}
 
                     </div>
                 </div>
