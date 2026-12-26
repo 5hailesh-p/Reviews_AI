@@ -11,6 +11,7 @@ export default async function DashboardPage() {
   const res = await getDashboard();
   const data = res.data;
 
+  // console.log(data)
 
 
   return (

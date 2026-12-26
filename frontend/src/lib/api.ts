@@ -3,7 +3,7 @@
 import { redirect } from 'next/navigation'
 import { getToken, setAccessToken, removeTokens } from './auth/session';
 
-export const getPrice = async () => {
+export const getPlans = async () => {
 
     console.log('Plans List fetched')
 

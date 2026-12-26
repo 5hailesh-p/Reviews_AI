@@ -14,8 +14,10 @@ export async function proxy(req: NextRequest) {
 
 
     if (!token && refresh) {
+    // if (!token) {
         return NextResponse.redirect(new URL('/api/auth/refresh', req.url))
     }
+    
     if (pathname.startsWith('/dashboard') && !token) {
         return NextResponse.redirect(new URL('/login', req.url))
     }

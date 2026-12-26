@@ -6,6 +6,7 @@ import { BuildingComplex, CheckCircle2, CircleX, Eye, EyeOff, LockKeyhole, LogIn
 import { redirect } from "next/navigation"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
+import { toast } from "sonner"
 
 type respnType = {
     success?: boolean,
@@ -37,28 +38,24 @@ export default function SIgnupForm() {
 
     const onSignup = async (data: registerFormType) => {
         // console.log(data);
-
-        const res = await fetch('/api/auth/register',{
-            method:'POST',
-            headers:{
-                "Content-Type":"application/json"
+        const toastId = toast.loading('Processing...');
+        const res = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: {
+                "Content-Type": "application/json"
             },
-            body:JSON.stringify(data),
+            body: JSON.stringify(data),
         })
-        .then(r=>r.json())
-        .catch(err => console.log(err))
+            .then(r => r.json())
+            .catch(err => console.log(err))
 
-        if(res.success){
-            setRespn(res)
+        if (res.success) { 
+            toast.success(res.message || "Done", { id: toastId })
             reset()
             redirect('/dashboard')
-        }else{
-            setRespn(res)
+        } else {
+            toast.error(res.message || "Failed", { id: toastId })
         }
-         
-
-
-
 
     }
 

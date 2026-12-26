@@ -13,14 +13,11 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { redirect } from "next/navigation";
+import { toast } from "sonner";
 
-type respnType = {
-    success?: boolean,
-    message?: string
-}
+ 
 export default function LoginForm() {
-    const [showPassword, setShowPassword] = useState(false)
-    const [respn, setRespn] = useState<respnType>()
+    const [showPassword, setShowPassword] = useState(false) 
 
     const {
         register,
@@ -41,7 +38,7 @@ export default function LoginForm() {
 
 
     const onSubmit = async (data: LoginFormtype) => {
-
+        const toastId = toast.loading('Processing...');
         const req = await fetch('/api/auth/login', {
             method: "POST",
             headers: {
@@ -54,11 +51,11 @@ export default function LoginForm() {
                 console.log(err)
             })
         if (req?.success) {
-            reset();
-            setRespn(req);
+            reset(); 
+            toast.success(req.message || "Done", { id: toastId })
             redirect('/dashboard')
         } else {
-            setRespn(req)
+            toast.error(req.message || "Failed", { id: toastId })
         }
     }
 
@@ -169,20 +166,7 @@ export default function LoginForm() {
                     )}
                 </button>
 
-                {respn && (
-                    <div className={`flex items-center gap-3 rounded-xl border border-${respn?.success ? 'success' : 'destructive'}/20 bg-${respn?.success ? 'success' : 'destructive'}/10 p-4`}>
-
-                        {respn?.success
-                            ? <CheckCircle2 size={19} className={`text-success`} />
-                            : <CircleX size={19} className={`text-destructive`} />}
-                        <p className={`text-sm font-medium text-${respn?.success ? 'success' : 'destructive'}`}>
-                            {
-                                respn?.message
-                            }
-
-                        </p>
-                    </div>
-                )}
+                
 
                 <p className="pt-2 text-center text-sm text-muted-foreground">
                     Don't have an account?{" "}

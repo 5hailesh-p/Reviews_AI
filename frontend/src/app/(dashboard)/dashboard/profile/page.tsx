@@ -71,8 +71,7 @@ export default async function page() {
 
                         <ProfileForm data={data} />
                     </div>
-
-                    {/* Sidebar */}
+ 
                     <div className="space-y-6">
 
                         {/* Subscription */}

@@ -2,21 +2,21 @@
 import { profileFromSchema, profileFromType } from "@/lib/validators";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BriefcaseBusiness, CheckCircle2, ChevronDown, CircleX, FileText, Link2, Mail, Pencil, Save, Star, Store, Tag, UploadCloud, User, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 
-type respnType = {
-    success?: boolean,
-    message?: string
-}
+ 
 export default function ProfileForm({ data }: any) {
+
+    const router = useRouter()
     const [isOpen, setIsOpen] = useState(false);
     const [preview, setPreview] = useState<string | null>(
         data.logo || null
     );
-    const [removeLogo, setRemoveLogo] = useState(false);
-    const [respn, setRespn] = useState<respnType>()
+    const [removeLogo, setRemoveLogo] = useState(false); 
     const [isDragging, setIsDragging] = useState(false);
 
 
@@ -69,7 +69,7 @@ export default function ProfileForm({ data }: any) {
 
 
     const onSubmit = async (data: profileFromType) => {
-
+        const toastId = toast.loading('Processing...');
         const formData = new FormData();
 
         Object.entries(data).forEach(([key, value]) => {
@@ -96,11 +96,12 @@ export default function ProfileForm({ data }: any) {
             .catch(e => console.log(e))
 
 
-        if (res?.success) {
-            setRespn(res);
+        if (res?.success) { 
             setRemoveLogo(false);
-        } else {
-            setRespn(res)
+            router.refresh()
+            toast.success(res.message || "Done", { id: toastId })
+        } else { 
+            toast.error(res.message || "Failed", { id: toastId })
         }
 
     }
@@ -112,7 +113,7 @@ export default function ProfileForm({ data }: any) {
 
     return (
         <>
-            <div className="  overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+            <div className=" py-3 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
 
                 {/* Accordion Header */}
                 <div className="flex items-center justify-between gap-4 p-5">
@@ -174,7 +175,12 @@ export default function ProfileForm({ data }: any) {
                                     className={`hidden}`}
                                     hidden
                                 />
-
+                                <input
+                                    readOnly
+                                    {...register("review_page_url")}
+                                    className={`hidden}`}
+                                    hidden
+                                />
 
                                 <div className="space-y-2">
                                     <label className="text-sm font-semibold text-foreground">
@@ -199,13 +205,12 @@ export default function ProfileForm({ data }: any) {
                                         }}
                                         onClick={() => document.getElementById("logo-upload")?.click()}
                                         className={`relative flex min-h-[200px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-5 transition-all
-            ${isDragging
+                                                ${isDragging
                                                 ? "border-primary bg-primary/10"
-                                                : "border-input bg-card hover:border-primary"
-                                            }
-            ${errors.logo ? "border-destructive" : ""}
-        `}
-                                    >
+                                                : "border-input bg-card hover:border-primary"}
+                                            
+                                                 ${errors.logo ? "border-destructive" : ""}
+                                                `}>
                                         <input
                                             id="logo-upload"
                                             type="file"
@@ -213,10 +218,7 @@ export default function ProfileForm({ data }: any) {
                                             className="hidden"
                                             onChange={(e) => {
                                                 const file = e.target.files?.[0];
-
                                                 if (file) handleImage(file);
-
-                                                // e.target.value = "";
                                             }}
                                         />
 
@@ -444,25 +446,7 @@ export default function ProfileForm({ data }: any) {
                                     )}
                                 </div>
 
-                                <div className="space-y-2">
-                                    <label className="text-sm font-semibold text-foreground">
-                                        Review Page URL
-                                    </label>
 
-                                    <div className="relative">
-                                        <Link2 size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
-
-                                        <input
-                                            readOnly
-                                            {...register("review_page_url")}
-                                            className={`${inputClass()} cursor-not-allowed opacity-70`}
-                                        />
-                                    </div>
-
-                                    <p className="text-xs text-muted-foreground">
-                                        Your public review page link.
-                                    </p>
-                                </div>
 
                                 <button
                                     type="submit"
@@ -485,23 +469,10 @@ export default function ProfileForm({ data }: any) {
 
 
                             </form>
+                             
                         </div>
                     </div>
                 </div>
-                {respn && (
-                    <div className={`flex items-center gap-3 rounded-xl border border-${respn?.success ? 'success' : 'destructive'}/20 bg-${respn?.success ? 'success' : 'destructive'}/10 p-4`}>
-
-                        {respn?.success
-                            ? <CheckCircle2 size={19} className={`text-success`} />
-                            : <CircleX size={19} className={`text-destructive`} />}
-                        <p className={`text-sm font-medium text-${respn?.success ? 'success' : 'destructive'}`}>
-                            {
-                                respn?.message
-                            }
-
-                        </p>
-                    </div>
-                )}
 
             </div>
 

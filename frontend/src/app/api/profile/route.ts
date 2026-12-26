@@ -1,6 +1,7 @@
 import { getToken } from "@/lib/auth/session";
 import { verifyUser } from "@/lib/dal";
 import { profileFromSchema } from "@/lib/validators";
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
 
@@ -43,7 +44,12 @@ export async function PATCH(req: NextRequest) {
         // body: JSON.stringify(body)
         body: formData,
     })
-    .then(r => r.json())
+    .then((r) => {
+        if(r.ok){
+            revalidatePath('dashboard/profile')
+        }
+        return r.json()
+    })
     .catch(e => console.log(e))
 
     // console.log(await data.json())

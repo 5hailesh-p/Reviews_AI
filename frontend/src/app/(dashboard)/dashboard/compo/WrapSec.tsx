@@ -10,8 +10,7 @@ interface WrapSecType {
   children: React.ReactNode
 }
 
-export default function WrapSec({ plan, user, children }: WrapSecType) {
-
+export default function WrapSec({ plan, user, children }: WrapSecType) { 
   const [sidebar, setSidebar] = useState(false);
 
   return (

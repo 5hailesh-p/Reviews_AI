@@ -1,12 +1,12 @@
 'use client'
-import { getPrice } from "@/lib/api"
+import { getPlans } from "@/lib/api"
 import { PlanType } from "@/types/api"
 import { ArrowRight, Check, PackageOpen, Sparkles, WandSparkles, Zap } from "lucide-react";
 import { useEffect, useState } from "react"
 
 
 
-const Plans: PlanType[] = await getPrice();
+const Plans: PlanType[] = await getPlans();
 
 export default function PriceSection() {
 

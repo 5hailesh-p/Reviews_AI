@@ -1,16 +1,17 @@
 'use client'
 import { Bell, ChevronDown, Menu, UserRound } from "lucide-react";
-import LogoutBtn from "./LogoutBtn"; 
+import LogoutBtn from "./LogoutBtn";
 import ToggleMode from "@/app/(marketing)/compo/ui/ToggleMode";
 import Link from "next/link";
+import Image from "next/image";
 
 interface dashProps {
-    user: { full_name: string, email: string },
+    user: { full_name: string, email: string , logo: string | null | undefined,name:string },
     plan: { name: string },
     onMenuClick?: () => void
 }
 export default function Header({ user, plan, onMenuClick }: dashProps) {
-
+ 
 
     return (
         <header className="sticky top-0 z-40 flex h-16 w-full items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
@@ -52,7 +53,11 @@ export default function Header({ user, plan, onMenuClick }: dashProps) {
                 <Link href='/dashboard/profile' className="flex items-center gap-2 rounded-lg p-1.5 transition hover:bg-muted">
 
                     <div className="flex size-9 items-center justify-center rounded-full bg-primary/10 text-primary">
-                        <UserRound size={19} />
+                        {
+                            user?.logo ? <Image src={user.logo} width='50' height='50' alt={user.name} className="w-full h-auto rounded-full" />
+                            :<UserRound size={19} /> 
+                        }
+                        
                     </div>
 
                     <div className="hidden text-left sm:block">
@@ -69,7 +74,7 @@ export default function Header({ user, plan, onMenuClick }: dashProps) {
                         className="hidden text-muted-foreground sm:block"
                     />
                 </Link>
- 
+
 
             </div>
         </header>
