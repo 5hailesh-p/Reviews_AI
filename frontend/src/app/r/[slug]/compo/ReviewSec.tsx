@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
     ArrowRight,
     ChevronRight,
@@ -9,20 +9,24 @@ import {
     Check,
     PencilLine
 } from 'lucide-react'
+import { toast } from 'sonner'
 
-interface Review {
-    title: string
-    description: string
-}
 
-export default async function ReviewSec({ selectedRating, params }: any) {
+
+export default function ReviewSec({ selectedRating, slug }: any) {
+
+    // const toastId = toast.loading('Processing...');
     const sliderRef = useRef<HTMLDivElement>(null)
-
+    const hasFetched = useRef(false)
     const [selectedReview, setSelectedReview] = useState<string>('')
-    const [reviews, setReviews] = useState<Review[]>([])
+    const [reGen, setreGen] = useState<boolean>(false)
+    const [reGenBtn, setreGenBtn] = useState<boolean>(false)
+    const [reviews, setReviews] = useState<string[]>([])
     const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
+    const [acivityId, setAcivityId] = useState<number | null>(null)
 
-    const { slug } = await params;
+    // console.log('review sec')
+
     const ratingLabels: Record<number, string> = {
         1: '😞 Very Poor',
 
@@ -37,30 +41,50 @@ export default async function ReviewSec({ selectedRating, params }: any) {
     const body = {
         rating: selectedRating,
         experience: ratingLabels[selectedRating],
-        previous: []
+        previous: reviews
     }
 
 
-    const res = await fetch(`${process.env.BACKEND_BASE_URL}/public/businesses/${slug}/generate/`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'applicatoin/json'
-        },
-        body: JSON.stringify(body)
-    })
+    useEffect(() => {
 
-    if (!res.ok) {
-        console.log(res)
-    }
+        setreGenBtn(true)
+        if (hasFetched.current) return
 
-    console.log(await res.json())
+        hasFetched.current = true
+        const getData = async () => {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_BUSINESS_URL}/${slug}/generate/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(body)
+            })
+
+            if (!res.ok || res.status === 403) {
+                toast.warning('Today limit Exceeded', { id: 2 })
+            }
+            // if (!res.ok) { 
+            //     toast.error('Something went Wrong, Try Again',{ id: 3 })
+            // }
+
+            const data = await res.json()
+            if (!!data.suggestions) {
+                setReviews(data.suggestions)
+                setAcivityId(data.activity_id)
+                setreGenBtn(false)
+                toast.success('Successfully Done', { id: 1 })
+            }
+
+        }
+
+        setTimeout(() => getData(), 1000)
 
 
+    }, [selectedRating, reGen])
 
 
-
-    const selectReview = (review: Review, index: number) => {
-        setSelectedReview(review.description)
+    const selectReview = (review: string, index: number) => {
+        setSelectedReview(review)
         setSelectedIndex(index)
 
         const card = sliderRef.current?.children[index] as HTMLElement | undefined
@@ -72,10 +96,29 @@ export default async function ReviewSec({ selectedRating, params }: any) {
         })
     }
 
+    const handleChoose = async () => {
+
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BUSINESS_URL}/${slug}/select/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                activity_id: acivityId,
+                review: selectedReview,
+                suggestion: reviews
+            })
+        })
+        if (!res.ok) {
+            toast.error('Something went wrong click on refresh icon', { id: 0 })
+            console.log(res)
+        }
+
+        console.log(await res.json())
+    }
+
     return (
         <div className="space-y-6 max-w-md mx-auto">
-
-            {/* SECTION HEADER */}
 
             <div className="flex items-center justify-between">
 
@@ -92,10 +135,15 @@ export default async function ReviewSec({ selectedRating, params }: any) {
 
                 <button
                     type="button"
-                    onClick={() => alert('refreshed')}
-                    className="size-10 rounded-xl bg-secondary flex items-center justify-center text-primary shrink-0"
+                    disabled={reGenBtn}
+                    onClick={() => { hasFetched.current = false; setreGen(!reGen) }}
+                    className={`size-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-200
+                    ${reGenBtn
+                            ? 'bg-secondary/60 text-muted-foreground cursor-not-allowed opacity-70'
+                            : 'bg-secondary text-primary hover:bg-accent cursor-pointer'
+                        }`}
                 >
-                    <RefreshCw className="size-5" />
+                    <RefreshCw className={`size-5 ${reGenBtn ? 'animate-spin' : ''}`} />
                 </button>
 
             </div>
@@ -107,7 +155,7 @@ export default async function ReviewSec({ selectedRating, params }: any) {
                 className="flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3 -mx-6 px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
 
-                {reviews.map((review, index) => {
+                {reviews.length > 0 ? reviews.map((review, index) => {
 
                     const isSelected = selectedIndex === index
 
@@ -145,12 +193,12 @@ export default async function ReviewSec({ selectedRating, params }: any) {
 
                             </div>
 
-                            <h4 className="text-sm font-bold text-foreground mb-2">
+                            {/* <h4 className="text-sm font-bold text-foreground mb-2">
                                 {review.title}
-                            </h4>
+                            </h4> */}
 
                             <p className="text-sm text-muted-foreground leading-relaxed line-clamp-4">
-                                {review.description}
+                                {review}
                             </p>
 
                             <div className="flex items-center gap-2 mt-5 text-xs font-semibold text-primary">
@@ -160,7 +208,37 @@ export default async function ReviewSec({ selectedRating, params }: any) {
 
                         </button>
                     )
-                })}
+                })
+                    : (<div className="flex gap-3 overflow-hidden pb-3 -mx-6 px-6 animate-pulse">
+                        {Array.from({ length: 3 }).map((_, index) => (
+                            <div
+                                key={index}
+                                className="shrink-0 w-[82%] sm:w-[75%] p-4 rounded-2xl border border-border bg-background"
+                            >
+                                {/* Header */}
+                                <div className="flex items-center justify-between mb-4">
+                                    <div className="h-3 w-20 rounded bg-muted" />
+                                    <div className="size-6 rounded-full bg-muted" />
+                                </div>
+
+                                {/* Review content */}
+                                <div className="space-y-3">
+                                    <div className="h-3 w-full rounded bg-muted" />
+                                    <div className="h-3 w-full rounded bg-muted" />
+                                    <div className="h-3 w-[90%] rounded bg-muted" />
+                                    <div className="h-3 w-[75%] rounded bg-muted" />
+                                </div>
+
+                                {/* Footer */}
+                                <div className="flex items-center gap-2 mt-5">
+                                    <div className="h-3 w-24 rounded bg-muted" />
+                                    <div className="size-3 rounded bg-muted" />
+                                </div>
+                            </div>
+                        ))}
+                    </div>)
+
+                }
 
             </div>
 
@@ -233,10 +311,24 @@ export default async function ReviewSec({ selectedRating, params }: any) {
 
             <button
                 type="button"
-                className="w-full flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-secondary text-secondary-foreground py-3.5 text-sm font-semibold hover:bg-accent transition-colors"
-            >
-                <Sparkles className="size-4" />
-                Choose this One
+                disabled={reGenBtn}
+                onClick={handleChoose}
+                className={`w-full flex items-center justify-center gap-2 rounded-xl border border-primary/30 py-3.5 text-sm font-semibold transition-colors
+                ${reGenBtn
+                        ? 'bg-secondary/60 text-muted-foreground cursor-not-allowed opacity-70'
+                        : 'bg-secondary text-secondary-foreground hover:bg-accent'
+                    }`}>
+                {reGenBtn ? (
+                    <>
+                        <RefreshCw className="size-4 animate-spin" />
+                        Please wait...
+                    </>
+                ) : (
+                    <>
+                        <Sparkles className="size-4" />
+                        Choose this One
+                    </>
+                )}
             </button>
 
             <p className="text-xs text-muted-foreground text-center">

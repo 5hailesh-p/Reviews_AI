@@ -4,8 +4,9 @@ import { useState } from "react"
 import { Star } from "lucide-react"
 
 export default function StarSelect({ selectedRating, setSelectedRating }: any) {
+      console.log('star select')
     const [hoverRating, setHoverRating] = useState(0)
-
+ 
     const activeRating = hoverRating || selectedRating
 
     const ratingLabels: any = {

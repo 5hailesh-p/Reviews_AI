@@ -8,15 +8,11 @@ import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 
-type respnType = {
-    success?: boolean,
-    message?: string
-}
+ 
 
 
 export default function SIgnupForm() {
-    const [showPassword, setShowPassword] = useState(false)
-    const [respn, setRespn] = useState<respnType>()
+    const [showPassword, setShowPassword] = useState(false) 
     const {
         register,
         handleSubmit,
@@ -186,20 +182,7 @@ export default function SIgnupForm() {
                     )}
                 </button>
 
-                {respn && (
-                    <div className={`flex items-center gap-3 rounded-xl border border-${respn?.success ? 'success' : 'destructive'}/20 bg-${respn?.success ? 'success' : 'destructive'}/10 p-4`}>
-
-                        {respn?.success
-                            ? <CheckCircle2 size={19} className={`text-success`} />
-                            : <CircleX size={19} className={`text-destructive`} />}
-                        <p className={`text-sm font-medium text-${respn?.success ? 'success' : 'destructive'}`}>
-                            {
-                                respn?.message
-                            }
-
-                        </p>
-                    </div>
-                )}
+                
 
                 <p className="pt-2 text-center text-sm text-muted-foreground">
                     Already have an account?{" "}
