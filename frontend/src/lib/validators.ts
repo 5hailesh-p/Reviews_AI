@@ -71,4 +71,6 @@ export const profileFromSchema = z.object({
   review_page_url: z.string(),
 });
 
-export type profileFromType = z.infer<typeof profileFromSchema>;
+export type profileFromType = z.input<typeof profileFromSchema>;
+export type profileFromOutput = z.output<typeof profileFromSchema>;
+

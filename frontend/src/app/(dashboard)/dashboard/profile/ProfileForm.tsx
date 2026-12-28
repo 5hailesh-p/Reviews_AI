@@ -1,5 +1,5 @@
 'use client'
-import { profileFromSchema, profileFromType } from "@/lib/validators";
+import { profileFromOutput, profileFromSchema, profileFromType } from "@/lib/validators";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BriefcaseBusiness, CheckCircle2, ChevronDown, CircleX, FileText, Link2, Mail, Pencil, Save, Star, Store, Tag, UploadCloud, User, X } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -49,7 +49,7 @@ export default function ProfileForm({ data }: any) {
             errors,
             isSubmitting
         }
-    } = useForm<profileFromType>({
+    } = useForm<profileFromType,any,profileFromOutput>({
         resolver: zodResolver(profileFromSchema),
         defaultValues: {
             id: data.id,
