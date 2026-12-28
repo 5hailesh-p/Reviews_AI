@@ -1,14 +1,14 @@
 'use client'
 import { profileFromOutput, profileFromSchema, profileFromType } from "@/lib/validators";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { BriefcaseBusiness, CheckCircle2, ChevronDown, CircleX, FileText, Link2, Mail, Pencil, Save, Star, Store, Tag, UploadCloud, User, X } from "lucide-react";
+import { BriefcaseBusiness, ChevronDown, FileText, Mail, Pencil, Save, Star, Store, Tag, UploadCloud, User, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { type SubmitHandler, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 
- 
+
 export default function ProfileForm({ data }: any) {
 
     const router = useRouter()
@@ -16,7 +16,7 @@ export default function ProfileForm({ data }: any) {
     const [preview, setPreview] = useState<string | null>(
         data.logo || null
     );
-    const [removeLogo, setRemoveLogo] = useState(false); 
+    const [removeLogo, setRemoveLogo] = useState(false);
     const [isDragging, setIsDragging] = useState(false);
 
 
@@ -49,7 +49,7 @@ export default function ProfileForm({ data }: any) {
             errors,
             isSubmitting
         }
-    } = useForm<profileFromType,any,profileFromOutput>({
+    } = useForm<profileFromType, any, profileFromOutput>({
         resolver: zodResolver(profileFromSchema),
         defaultValues: {
             id: data.id,
@@ -68,7 +68,7 @@ export default function ProfileForm({ data }: any) {
     })
 
 
-    const onSubmit = async (data: profileFromType) => {
+    const onSubmit: SubmitHandler<profileFromOutput> = async (data: profileFromType) => {
         const toastId = toast.loading('Processing...');
         const formData = new FormData();
 
@@ -96,11 +96,11 @@ export default function ProfileForm({ data }: any) {
             .catch(e => console.log(e))
 
 
-        if (res?.success) { 
+        if (res?.success) {
             setRemoveLogo(false);
             router.refresh()
             toast.success(res.message || "Done", { id: toastId })
-        } else { 
+        } else {
             toast.error(res.message || "Failed", { id: toastId })
         }
 
@@ -469,7 +469,7 @@ export default function ProfileForm({ data }: any) {
 
 
                             </form>
-                             
+
                         </div>
                     </div>
                 </div>
