@@ -32,7 +32,7 @@ export const registerSchema = z.object({
 export type registerFormType = z.infer<typeof registerSchema>;
 
 
-const MAX_FILE_SIZE = 100 * 1024; // 100kB
+const MAX_FILE_SIZE = 300 * 1024; // 300kB
 const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
 
 
@@ -58,7 +58,7 @@ export const profileFromSchema = z.object({
       )
       .refine(
         (file) => file.size <= MAX_FILE_SIZE,
-        "Max file size is 100KB."
+        "Max file size is 300KB."
       )
       .refine(
         (file) => ACCEPTED_IMAGE_TYPES.includes(file.type),

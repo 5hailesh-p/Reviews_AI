@@ -342,7 +342,7 @@ export default function ProfileForm({ data }: any) {
                                         <textarea
                                             rows={3}
                                             {...register("services")}
-                                            placeholder="Enter your business services"
+                                            placeholder="Enter your business services, comma separated"
                                             className={`${inputClass(!!errors.services)} resize-none pl-11`}
                                         />
                                     </div>

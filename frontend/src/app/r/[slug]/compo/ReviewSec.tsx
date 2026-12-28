@@ -10,6 +10,7 @@ import {
     PencilLine
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { redirect } from 'next/navigation'
 
 
 
@@ -47,8 +48,8 @@ export default function ReviewSec({ selectedRating, slug }: any) {
 
     useEffect(() => {
 
-        setreGenBtn(true)
         if (hasFetched.current) return
+        setreGenBtn(true)
 
         hasFetched.current = true
         const getData = async () => {
@@ -61,12 +62,10 @@ export default function ReviewSec({ selectedRating, slug }: any) {
             })
 
             if (!res.ok || res.status === 403) {
-                toast.warning('Today limit Exceeded', { id: 2 })
+                toast.warning('Today limit Exceeded', { id: 1 })
+                return redirect('/')
             }
-            // if (!res.ok) { 
-            //     toast.error('Something went Wrong, Try Again',{ id: 3 })
-            // }
-
+             
             const data = await res.json()
             if (!!data.suggestions) {
                 setReviews(data.suggestions)
@@ -98,25 +97,70 @@ export default function ReviewSec({ selectedRating, slug }: any) {
 
     const handleChoose = async () => {
 
+        if (selectedIndex === null) {
+
+            return toast.error('Select one review option', { id: 1 })
+        }
+        if (selectedReview.length <= 10) {
+            toast.error('Edited review should be 10 characters ', { id: 1 })
+            return
+        }
+        const body = {
+            activity_id: acivityId,
+            review: selectedReview,
+            suggestion: reviews[selectedIndex]
+        }
         const res = await fetch(`${process.env.NEXT_PUBLIC_BUSINESS_URL}/${slug}/select/`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({
-                activity_id: acivityId,
-                review: selectedReview,
-                suggestion: reviews
-            })
+            body: JSON.stringify(body)
         })
         if (!res.ok) {
-            toast.error('Something went wrong click on refresh icon', { id: 0 })
+            toast.error('Something went wrong click on refresh icon', { id: 1 })
             console.log(res)
         }
+        const data = await res.json()
 
-        console.log(await res.json())
+        if (!data.redirect_url) {
+            toast.error('Something went wrong Retry', { id: 1 })
+            return
+        }
+
+        navigator.clipboard.writeText(selectedReview)
+        toast.success('Coppied ! ', { id: 1 })
+
+        openReviewPopup(data.redirect_url);
+
+ 
     }
 
+    function openReviewPopup(reviewUrl: string) {
+        const width = 550;
+        const height = 650;
+ 
+        const left = window.screenX + (window.outerWidth - width) / 2;
+        const top = window.screenY + (window.outerHeight - height) / 2;
+
+        const features = [
+            `width=${width}`,
+            `height=${height}`,
+            `left=${Math.max(0, left)}`,
+            `top=${Math.max(0, top)}`,
+            'popup=yes',
+            'scrollbars=yes',
+            'resizable=yes',
+            'noopener',
+            'noreferrer',
+        ].join(',');
+
+        const popup = window.open(reviewUrl, 'googleReviewPopup', features);
+ 
+        if (!popup) {
+            window.open(reviewUrl, '_blank', 'noopener,noreferrer');
+        }
+    }
     return (
         <div className="space-y-6 max-w-md mx-auto">
 

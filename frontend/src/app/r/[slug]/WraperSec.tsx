@@ -5,8 +5,7 @@ import LogoCard from "./compo/LogoCard"
 import StarSelect from "./compo/StarSelect"
 import ReviewSec from "./compo/ReviewSec"
 
-export default function WraperSec({ data,slug }: any) {
-      console.log('wrapper')
+export default function WraperSec({ data,slug }: any) { 
     const [selectedRating, setSelectedRating] = useState<number>()
     return (
         <div>
