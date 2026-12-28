@@ -68,7 +68,7 @@ export default function ProfileForm({ data }: any) {
     })
 
 
-    const onSubmit: SubmitHandler<profileFromOutput> = async (data: profileFromType) => {
+    const onSubmit: SubmitHandler<profileFromOutput> = async (data) => {
         const toastId = toast.loading('Processing...');
         const formData = new FormData();
 
