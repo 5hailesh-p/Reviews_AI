@@ -1,8 +1,8 @@
-'use client'
+ 
 import { getPlans } from "@/lib/api"
 import { PlanType } from "@/types/api"
 import { ArrowRight, Check, PackageOpen, Sparkles, WandSparkles, Zap } from "lucide-react";
-import { useEffect, useState } from "react"
+ 
 
 
 
