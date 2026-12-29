@@ -1,12 +1,14 @@
 import { Footer } from "./compo/Footer"
-import Header from "./compo/Header" 
+import Header from "./compo/Header"
 
 
 export default function layout({ children }: LayoutProps<'/'>) {
     return (
         <>
             <Header />
-            <div>{children}</div>
+            <main>
+                {children}
+            </main>
             <Footer />
         </>
     )

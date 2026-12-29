@@ -10,42 +10,88 @@
 :root {
   color-scheme: light;
 
-  --background: #F8FAFC;
-  --foreground: #0F172A;
+  /* ==========================================================
+     1) BRAND PALETTE: change these to re-theme the whole site.
+        Emerald is used now. For another color, swap the 11 values
+        (get a scale from tailwindcss.com/docs/colors).
+        Rule: keep 700 dark enough for white text on top of it.
+     ========================================================== */
+     /* dark green  */
+  /* --brand-50:  #ECFDF5;
+  --brand-100: #D1FAE5;
+  --brand-200: #A7F3D0;
+  --brand-300: #6EE7B7;
+  --brand-400: #34D399;
+  --brand-500: #10B981;
+  --brand-600: #059669;
+  --brand-700: #047857;
+  --brand-800: #065F46;
+  --brand-900: #064E3B;
+  --brand-950: #022C22; */
 
-  --card: #FFFFFF;
-  --card-foreground: #0F172A;
 
-  /* Brand */
-  --primary: #10B981;
-  --primary-foreground: #FFFFFF;
+  --brand-50:  #f2ffee;
+  --brand-100: #dfffd7;
+  --brand-200: #c0ffb2;
+  --brand-300: #8dff76;
+  --brand-400: #54f533;
+  --brand-500: #2cde09;
+  --brand-600: #1fbd00;
+  --brand-700: #1a9104;
+  --brand-800: #1a710a;
+  --brand-900: #155d0a;
+  --brand-950: #063400;
 
-  --secondary: #ECFDF5;
-  --secondary-foreground: #047857;
+  /* 2) NEUTRALS (greys for backgrounds, text and borders) */
+  --neutral-50:  #F8FAFC;
+  --neutral-100: #F1F5F9;
+  --neutral-200: #E2E8F0;
+  --neutral-300: #CBD5E1;
+  --neutral-600: #475569;
+  --neutral-900: #0F172A;
+  --white: #FFFFFF;
 
-  /* UI */
-  --muted: #F1F5F9;
-  --muted-foreground: #64748B;
+  /* 3) STATUS COLORS */
+  --red-700:   #B91C1C;
+  --green-700: #15803D;
+  --amber-500: #F59E0B;
+  --amber-950: #451A03;
+  --blue-700:  #1D4ED8;
 
-  --accent: #D1FAE5;
-  --accent-foreground: #065F46;
+ /* color schema */
+  --background: var(--neutral-50);
+  --foreground: var(--neutral-900);
 
-  --border: #E2E8F0;
-  --input: #E2E8F0;
-  --ring: #10B981;
+  --card: var(--white);
+  --card-foreground: var(--neutral-900);
 
-  /* Status */
-  --destructive: #EF4444;
-  --destructive-foreground: #FFFFFF;
+  --primary: var(--brand-700);           
+  --primary-foreground: var(--white);
 
-  --success: #059669;
-  --success-foreground: #FFFFFF;
+  --secondary: var(--brand-50);
+  --secondary-foreground: var(--brand-800);
 
-  --warning: #F59E0B;
-  --warning-foreground: #78350F;
+  --muted: var(--neutral-100);
+  --muted-foreground: var(--neutral-600);
 
-  --info: #3B82F6;
-  --info-foreground: #FFFFFF;
+  --accent: var(--brand-100);
+  --accent-foreground: var(--brand-900);
+
+  --border: var(--neutral-200);
+  --input: var(--neutral-300);
+  --ring: var(--brand-600);
+
+  --destructive: var(--red-700);
+  --destructive-foreground: var(--white);
+
+  --success: var(--green-700);
+  --success-foreground: var(--white);
+
+  --warning: var(--amber-500);
+  --warning-foreground: var(--amber-950);
+
+  --info: var(--blue-700);
+  --info-foreground: var(--white);
 }
 
 /* ================================
@@ -55,39 +101,46 @@
 .dark {
   color-scheme: dark;
 
-  --background: #0B1220;
-  --foreground: #F1F5F9;
+  /* Dark-only palette values */
+  --dark-bg:       #0B1220;
+  --dark-card:     #111C2E;
+  --dark-muted:    #1E293B;
+  --dark-border:   #263449;
+  --dark-input:    #334155;
+  --dark-text:     #F1F5F9;
+  --dark-text-dim: #A8B5C7;
+  --dark-on-brand: #04261D;    
 
-  --card: #111C2E;
-  --card-foreground: #F1F5F9;
+  --background: var(--dark-bg);
+  --foreground: var(--dark-text);
 
-  /* Brand */
-  --primary: #10B981;
-  --primary-foreground: #052E24;
+  --card: var(--dark-card);
+  --card-foreground: var(--dark-text);
+
+  --primary: var(--brand-500);            
+  --primary-foreground: var(--dark-on-brand);
 
   --secondary: #12372E;
-  --secondary-foreground: #6EE7B7;
+  --secondary-foreground: var(--brand-300);
 
-  /* UI */
-  --muted: #1E293B;
-  --muted-foreground: #94A3B8;
+  --muted: var(--dark-muted);
+  --muted-foreground: var(--dark-text-dim);
 
-  --accent: #164E3B;
-  --accent-foreground: #A7F3D0;
+  --accent: var(--brand-900);
+  --accent-foreground: var(--brand-200);
 
-  --border: #263449;
-  --input: #334155;
-  --ring: #34D399;
+  --border: var(--dark-border);
+  --input: var(--dark-input);
+  --ring: var(--brand-400);
 
-  /* Status */
   --destructive: #F87171;
   --destructive-foreground: #450A0A;
 
-  --success: #34D399;
+  --success: var(--brand-400);
   --success-foreground: #052E24;
 
   --warning: #FBBF24;
-  --warning-foreground: #451A03;
+  --warning-foreground: var(--amber-950);
 
   --info: #60A5FA;
   --info-foreground: #172554;

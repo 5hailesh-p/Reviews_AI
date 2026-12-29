@@ -10,7 +10,7 @@ export default function ThemedToaster(props: ToasterProps) {
         <Toaster
             theme={theme as ToasterProps['theme']}
             richColors
-            position="bottom-right"
+            position="bottom-center"
             {...props}
 
         />

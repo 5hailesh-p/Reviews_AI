@@ -17,12 +17,12 @@ export default function WrapSec({ plan, user, children }: WrapSecType) {
     <div className="min-h-screen bg-background">
 
       <Sidebar open={sidebar} onClose={() => setSidebar(false)} />
-      <div className="min-h-screen lg:pl-64">
+      <main className="min-h-screen lg:pl-64">
         <Header user={user} plan={plan} onMenuClick={() => setSidebar(true)} />
         <main className="p-4 sm:p-6 lg:p-8">
           {children}
         </main>
-      </div>
+      </main>
     </div>
   )
 }
