@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import ToggleMode from "./ui/ToggleMode";
+import MobileMenu from "./MobileMenu";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -10,11 +11,14 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
+
+
 export default function Header() {
   return (
-    <header className="w-full border-b border-border bg-background sticky top-0">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
 
+        {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
           <div className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
             <span className="text-xl font-bold">AI</span>
@@ -25,7 +29,7 @@ export default function Header() {
           </span>
         </Link>
 
-
+        {/* Desktop Navigation */}
         <div className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
             <Link
@@ -38,11 +42,13 @@ export default function Header() {
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        {/* Desktop Actions */}
+        <div className="hidden items-center gap-3 md:flex">
           <ToggleMode />
+
           <Link
             href="/login"
-            className="hidden text-sm font-semibold text-foreground hover:text-primary sm:block"
+            className="text-sm font-semibold text-foreground hover:text-primary"
           >
             Sign in
           </Link>
@@ -54,6 +60,9 @@ export default function Header() {
             Get Started
           </Link>
         </div>
+
+        {/* Mobile Menu Component */}
+        <MobileMenu navLinks={navLinks} />
 
       </nav>
     </header>
