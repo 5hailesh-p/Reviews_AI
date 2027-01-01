@@ -1,4 +1,5 @@
-import { ArrowRight, CheckCircle2, Play, Sparkles } from "lucide-react";
+import { USER_GUIDE } from "@/lib/constant";
+import { ArrowRight, CheckCircle2, Download, Play, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -45,15 +46,16 @@ export default function Hero() {
                             </Link>
 
                             <Link
-                                href="#how-it-works"
+                                href={USER_GUIDE ?? ''} 
+                                download
                                 className="inline-flex h-12 items-center gap-2 rounded-xl border border-border bg-card px-7 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
                             >
-                                <Play size={16} />
-                                See How It Works
+                                <Download size={16} />
+                                User Guide
                             </Link>
 
                         </div>
- 
+
                         <div className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-3">
                             {[
                                 "Easy to set up",
@@ -74,7 +76,7 @@ export default function Hero() {
                         </div>
 
                     </div>
- 
+
                     <div className="relative mx-auto mt-16 max-w-5xl">
 
                         <div className="absolute -inset-4 rounded-3xl bg-primary/10 blur-2xl" />

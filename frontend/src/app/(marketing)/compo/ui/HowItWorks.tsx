@@ -1,5 +1,6 @@
 
-import { QrCode, Sparkles, ExternalLink, ArrowRight, CheckCircle2, } from "lucide-react";
+import { USER_GUIDE } from "@/lib/constant";
+import { QrCode, Sparkles, ExternalLink, ArrowRight, CheckCircle2, Download, } from "lucide-react";
 
 const steps = [
     {
@@ -47,8 +48,7 @@ export function HowItWorks() {
             className="overflow-hidden bg-muted/40 py-24 sm:py-28"
         >
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
-
-                {/* Heading */}
+ 
                 <div className="mx-auto mb-16 max-w-2xl text-center">
 
                     <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-secondary-foreground">
@@ -70,8 +70,7 @@ export function HowItWorks() {
                     </p>
 
                 </div>
-
-                {/* Steps */}
+ 
                 <div className="grid gap-6 lg:grid-cols-3">
 
                     {steps.map((st, index) => {
@@ -140,11 +139,12 @@ export function HowItWorks() {
                     </p>
 
                     <a
-                        href="/register"
+                        href={USER_GUIDE ?? ''}
+                        download
                         className="mt-4 inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-7 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                     >
-                        Get Started Today
-                        <ArrowRight size={17} />
+                        Download User Guide
+                        <Download size={17} />
                     </a>
                 </div>
 

@@ -64,8 +64,7 @@ export default function MobileMenu({ navLinks }: any) {
                             ))}
 
                         </div>
-
-                        {/* Auth Buttons */}
+ 
                         <div className="mt-5 flex flex-col gap-3 border-t border-border pt-5">
 
                             <Link

@@ -1,8 +1,17 @@
-import { notFound } from "next/navigation"; 
+import { notFound } from "next/navigation";
 import WraperSec from "./WraperSec";
+import { Metadata } from "next";
 
+ 
 
-export default async function page({ params }: {params: Promise<{ slug: string }>}) {
+// export const metadata: Metadata = {
+
+//   title: data.name,
+//   description: "Generate Review by AI",
+//   keywords: 'Online Review Generator'
+// };
+
+export default async function page({ params }: { params: Promise<{ slug: string }> }) {
   // console.log('page')
   const { slug } = await params;
 
@@ -20,7 +29,11 @@ export default async function page({ params }: {params: Promise<{ slug: string }
     notFound()
   }
 
-  const data = await res.json() 
+  const data = await res.json()
+  // console.log(data)
+
+
+
   return (
     <div>
       {!!data && <WraperSec data={data} slug={slug} />}

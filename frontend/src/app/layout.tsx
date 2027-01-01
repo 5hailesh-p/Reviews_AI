@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Provider from "./components/providers/theme-provider"; 
 import ThemedToaster from "./components/providers/Themed-toaster";
+import { LOGO, SITE_NAME } from "@/lib/constant";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,7 +16,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Review AI",
+  icons: {
+    icon: LOGO,
+  },
+  title: SITE_NAME,
   description: "Generate Review by AI",
   keywords: 'Online Review Generator'
 };

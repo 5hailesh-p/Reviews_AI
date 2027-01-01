@@ -1,6 +1,8 @@
 
 import Link from "next/link";
 import { Sparkles, ArrowUpRight, Mail, MapPin, } from "lucide-react";
+import Image from "next/image";
+import { EMAIL, LOGO, SITE_NAME } from "@/lib/constant";
 
 const footerLinks = {
   Product: [
@@ -27,18 +29,28 @@ export function Footer() {
 
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
-     
+
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-5">
 
           <div className="lg:col-span-2">
 
             <Link href="/" className="inline-flex items-center gap-2">
-              <div className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                <Sparkles size={21} />
+              <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-primary-foreground">
+                {LOGO ? (
+                  <Image
+                    src={LOGO}
+                    alt={SITE_NAME ?? "Review AI"}
+                    width={40}
+                    height={40}
+                    className="size-full rounded-xl object-contain"
+                  />
+                ) : (
+                  <span className="text-xl font-bold">AI</span>
+                )}
               </div>
 
               <span className="text-xl font-bold tracking-tight text-foreground">
-                ReviewAI<span className="text-primary">.</span>
+                {SITE_NAME ?? 'Review AI'}<span className="text-primary">.</span>
               </span>
             </Link>
 
@@ -48,16 +60,15 @@ export function Footer() {
               suggestions to build trust and grow your
               business online.
             </p>
-
-            {/* Contact */}
+ 
             <div className="mt-6 space-y-3">
 
               <a
-                href="mailto:hello@example.com"
+                href={`mailto:${EMAIL}`}
                 className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-primary"
               >
                 <Mail size={17} />
-                hello@example.com
+                {EMAIL}
               </a>
 
             </div>
@@ -89,7 +100,7 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-4 border-t border-border py-7 sm:flex-row">
 
           <p className="text-center text-xs text-muted-foreground">
-            © {new Date().getFullYear()} ReviewAI. All rights reserved.
+            © {new Date().getFullYear()} {SITE_NAME ?? 'Review AI'} . All rights reserved.
           </p>
 
           <div className="flex items-center gap-6">
